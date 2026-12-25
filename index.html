@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profit Margin, Markup and VAT Price Calculator</title>
+  <meta name="description" content="Work out selling price from cost and margin or markup, see profit and 5% VAT, and build a whole price list at once. Free for shops in Oman and the UAE.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Margin & Markup Calculator</h1></header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label class="field"><span>Cost per item</span><input id="cost" type="number" step="any" min="0" value="8"></label>
+        <label class="field"><span>Work out from</span><select id="mode"><option value="margin">Target margin %</option><option value="markup">Markup %</option><option value="price">Selling price</option></select></label>
+      </div>
+      <div class="row">
+        <label class="field"><span id="valLabel">Margin %</span><input id="val" type="number" step="any" value="30"></label>
+        <label class="field"><span>VAT %</span><input id="vat" type="number" step="any" value="5"></label>
+      </div>
+      <div class="row">
+        <label class="field" id="incWrap" hidden><span>The price I typed</span><select id="inc"><option value="0">excludes VAT</option><option value="1">includes VAT</option></select></label>
+        <label class="field"><span>Decimals</span><select id="dec"><option value="3">3 (OMR, BHD, KWD)</option><option value="2">2 (AED, SAR, QAR)</option></select></label>
+      </div>
+      <p id="error" class="error" hidden></p>
+      <div class="kpis" id="out"></div>
+      <p class="muted">Margin is profit as a share of the selling price. Markup is profit as a share of cost. A 25% markup is a 20% margin.</p>
+    </section>
+    <section class="card">
+      <h2>Price list at a target margin</h2>
+      <div class="row">
+        <label class="field"><span>Target margin %</span><input id="lm" type="number" step="any" value="35"></label>
+        <label class="field"><span>Round shelf price up to</span><select id="step"><option value="0">no rounding</option><option value="0.005">0.005</option><option value="0.05" selected>0.050</option><option value="0.1">0.100</option><option value="0.25">0.250</option><option value="0.5">0.500</option><option value="1">1</option></select></label>
+      </div>
+      <label class="field"><span>Products, one per line: <code>Name, cost</code></span><textarea id="list">Karak tea, 0.080
+Chicken sandwich, 0.450
+Fresh juice, 0.300</textarea></label>
+      <table id="tbl"><thead><tr><th>Product</th><th>Cost</th><th>Shelf price (incl. VAT)</th><th>Margin</th></tr></thead><tbody></tbody></table>
+      <div class="actions"><button type="button" id="csv">Download CSV</button></div>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/profit-margin-calculator">Source on GitHub</a> · MIT</footer>
+  <script src="margin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

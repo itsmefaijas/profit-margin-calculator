@@ -1,0 +1,1 @@
+{ "name": "profit-margin-calculator", "version": "1.0.0", "description": "Margin, markup and VAT price calculator", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "margin.js", "scripts": { "test": "node --test" } }
