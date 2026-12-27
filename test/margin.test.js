@@ -31,3 +31,21 @@ test('rounding up and price list', () => {
   assert.equal(list[0].gross, 0.15); // 0.08/0.6*1.05 = 0.14 -> 0.15
   assert.ok(list[0].marginPct >= 40);
 });
+
+test('discount impact shows the extra sales needed', () => {
+  // cost 6, price 10: profit 4. 10% off: price 9, profit 3, need 33.3% more sales.
+  const x = M.discountImpact(6, 10, 10);
+  assert.equal(x.newPrice, 9); assert.equal(x.newProfit, 3); assert.equal(x.extraSalesPct, 33.3); assert.equal(x.newMarginPct, 33.33);
+  assert.equal(M.discountImpact(6, 10, 50).extraSalesPct, null);
+});
+
+test('margin and markup convert both ways', () => {
+  assert.equal(M.marginToMarkup(20), 25);
+  assert.equal(M.markupToMargin(25), 20);
+  assert.throws(() => M.marginToMarkup(100));
+});
+
+test('CSV import keeps name and cost columns', () => {
+  const out = M.csvToLines('Item,Cost,Stock\n"Tea, large",0.120,40\nSamosa;0.050;100\nheader only');
+  assert.equal(out, 'Tea  large, 0.120\nSamosa, 0.050');
+});

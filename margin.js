@@ -43,5 +43,43 @@
     }).filter(Boolean);
   }
 
-  return { solve: solve, roundUp: roundUp, priceList: priceList };
+
+  /**
+   * What a discount does to profit. Prices are net of VAT.
+   * Returns the new price, profit per item, new margin, and how many more units must be sold
+   * (as a % increase) to keep the same total profit. Null increase means the discount wipes out profit.
+   */
+  function discountImpact(cost, price, discountPct, d) {
+    cost = num(cost, 'Cost'); price = num(price, 'Price'); var dp = num(discountPct, 'Discount');
+    d = d == null ? 3 : d;
+    if (price <= 0) throw new Error('Price must be above 0');
+    var newPrice = price * (1 - dp / 100), oldProfit = price - cost, newProfit = newPrice - cost;
+    var extra = newProfit > 0 && oldProfit > 0 ? r((oldProfit / newProfit - 1) * 100, 1) : null;
+    return { newPrice: r(newPrice, d), oldProfit: r(oldProfit, d), newProfit: r(newProfit, d),
+      newMarginPct: newPrice ? r(newProfit / newPrice * 100, 2) : null, extraSalesPct: extra };
+  }
+
+  /** Markup % for a margin % and back. */
+  function marginToMarkup(m) { m = num(m, 'Margin'); if (m >= 100) throw new Error('Margin must be below 100%'); return r(m / (100 - m) * 100, 2); }
+  function markupToMargin(k) { k = num(k, 'Markup'); if (k <= -100) throw new Error('Markup must be above -100%'); return r(k / (100 + k) * 100, 2); }
+
+  /** Parse a CSV file's text into "Name, cost" lines. Takes the first text column and the first number column. */
+  function csvToLines(text) {
+    return String(text).split(/\r?\n/).map(function (line) {
+      var cells = [], cur = '', q = false;
+      for (var i = 0; i < line.length; i++) {
+        var c = line[i];
+        if (q) { if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+        else if (c === '"') q = true; else if (c === ',' || c === ';' || c === '\t') { cells.push(cur); cur = ''; } else cur += c;
+      }
+      cells.push(cur);
+      cells = cells.map(function (x) { return x.trim(); });
+      var name = cells.find(function (x) { return x && !/^-?[\d.]+$/.test(x); });
+      var cost = cells.find(function (x) { return /^\d*\.?\d+$/.test(x); });
+      return name && cost ? name.replace(/,/g, ' ') + ', ' + cost : null;
+    }).filter(Boolean).join('\n');
+  }
+
+  return { solve: solve, roundUp: roundUp, priceList: priceList, discountImpact: discountImpact,
+    marginToMarkup: marginToMarkup, markupToMargin: markupToMargin, csvToLines: csvToLines };
 });

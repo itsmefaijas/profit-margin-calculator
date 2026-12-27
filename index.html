@@ -37,6 +37,16 @@
       <p class="muted">Margin is profit as a share of the selling price. Markup is profit as a share of cost. A 25% markup is a 20% margin.</p>
     </section>
     <section class="card">
+      <h2>What does a discount cost me?</h2>
+      <p class="muted">Uses the cost and the price before VAT from above.</p>
+      <div class="row">
+        <label class="field"><span>Discount %</span><input id="disc" type="number" step="any" min="0" max="100" value="10"></label>
+        <div></div>
+      </div>
+      <div class="kpis" id="discOut"></div>
+      <p id="discNote" class="note" hidden></p>
+    </section>
+    <section class="card">
       <h2>Price list at a target margin</h2>
       <div class="row">
         <label class="field"><span>Target margin %</span><input id="lm" type="number" step="any" value="35"></label>
@@ -46,7 +56,12 @@
 Chicken sandwich, 0.450
 Fresh juice, 0.300</textarea></label>
       <table id="tbl"><thead><tr><th>Product</th><th>Cost</th><th>Shelf price (incl. VAT)</th><th>Margin</th></tr></thead><tbody></tbody></table>
-      <div class="actions"><button type="button" id="csv">Download CSV</button></div>
+      <div class="actions"><button type="button" id="csv">Download CSV</button><button type="button" id="copyList">Copy as text</button><label class="filebtn">Import CSV<input id="importCsv" type="file" accept=".csv,text/csv,text/plain" hidden></label></div>
+      <p id="listMsg" class="muted" role="status"></p>
+    </section>
+    <section class="card">
+      <h2>Margin and markup side by side</h2>
+      <table id="conv"><thead><tr><th>Margin</th><th>Markup</th><th>Price for your cost</th></tr></thead><tbody></tbody></table>
     </section>
   </main>
   <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/profit-margin-calculator">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
